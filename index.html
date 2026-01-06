@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP N 1 Sumber Marga Telang</title>
+    <!-- Bootstrap CSS untuk responsivitas dan desain modern -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif; /* Font modern */
+            margin: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            overflow-x: hidden; /* Mencegah scroll horizontal */
+        }
+
+        /* Navbar dengan efek modern */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+        }
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #c3cfe2 !important;
+        }
+
+        /* Header dengan efek modern */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+        header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2;
+            position: relative;
+        }
+        header h1 {
+            margin: 20px 0 10px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            z-index: 2;
+            position: relative;
+        }
+        header p {
+            font-size: 1.2rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Container dengan efek card modern */
+        .container {
+            max-width: 1200px;
+            margin: -50px auto 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: slideUp 1s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Visi & Misi */
+        .visi-misi {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #eaf4ff, #d4edda);
+            border-radius: 15px;
+            border-left: 5px solid #007bff;
+        }
+        .visi-misi h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+        .visi-misi .visi, .visi-misi .misi {
+            margin-bottom: 20px;
+        }
+        .visi-misi .visi h4, .visi-misi .misi h4 {
+            color: #28a745;
+            font-weight: 600;
+        }
+        .visi-misi ul {
+            padding-left: 20px;
+        }
+        .visi-misi li {
+            margin-bottom: 10px;
+        }
+
+        /* Data Sekolah */
+        .data-sekolah {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border-radius: 15px;
+            border-left: 5px solid #ffc107;
+        }
+        .data-sekolah h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffc107;
+        }
+        .data-sekolah .row {
+            margin-bottom: 15px;
+        }
+        .data-sekolah .col-md-4 {
+            text-align: center;
+        }
+        .data-sekolah i {
+            font-size: 2rem;
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        .data-sekolah h5 {
+            font-weight: 600;
+            color: #333;
+        }
+        .data-sekolah p {
+            margin: 0;
+            color: #666;
+        }
+
+        /* Fasilitas Sekolah */
+        .fasilitas-sekolah {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 15px;
+            border-left: 5px solid #2196f3;
+        }
+        .fasilitas-sekolah h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2196f3;
+        }
+        .fasilitas-sekolah .row {
+            margin-bottom: 15px;
+        }
+        .fasilitas-sekolah .col-md-4 {
+            text-align: center;
+        }
+        .fasilitas-sekolah i {
+            font-size: 2rem;
+            color: #2196f3;
+            margin-bottom: 10px;
+        }
+        .fasilitas-sekolah h5 {
+            font-weight: 600;
+            color: #333;
+        }
+        .fasilitas-sekolah p {
+            margin: 0;
+            color: #666;
+        }
+
+        /* PPDB */
+        .ppdb {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f0f8ff, #e6f7ff);
+            border-radius: 15px;
+            border-left: 5px solid #17a2b8;
+        }
+        .ppdb h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #17a2b8;
+        }
+        .ppdb p {
+            margin-bottom: 20px;
+        }
+        .ppdb .btn-ppdb {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .ppdb .btn-ppdb:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Slider dengan efek fade dan kontrol manual */
+        .slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .slide {
+            display: none;
+            position: relative;
+        }
+        .slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: opacity 0.8s ease;
+        }
+        .slide.active {
+            display: block;
+        }
+        /* Kontrol slider */
+        .slider-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            z-index: 5;
+        }
+        .slider-controls button {
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .slider-controls button:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        /* Tombol dengan efek hover modern */
+        .btn-custom {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Info Tambahan dengan animasi */
+        #infoTambahan {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #eaf4ff, #d4edda);
+            border-left: 5px solid #007bff;
+            border-radius: 15px;
+            animation: fadeIn 0.5s ease;
+        }
+        #infoTambahan ul {
+            padding-left: 20px;
+            list-style: none;
+        }
+        #infoTambahan li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+        #infoTambahan li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        /* Berita / Pengumuman */
+        .berita-pengumuman {
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            border-left: 5px solid #6c757d;
+        }
+        .berita-pengumuman h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #6c757d;
+        }
+        .berita-pengumuman .no-news {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+        .berita-pengumuman .pengumuman-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .berita-pengumuman .pengumuman-item h4 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        .berita-pengumuman .pengumuman-item p {
+            margin: 5px 0;
+        }
+
+        /* Map dengan efek modern */
+        .map {
+            margin-top: 50px;
+        }
+        iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Kontak */
+        .kontak {
+            margin-top: 50px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Footer modern */
+        footer {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        footer p {
+            margin: 0;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Animasi */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsivitas */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .container { padding: 20px; margin: -30px auto 30px; }
+            .slide img { height: 250px; }
+            .data-sekolah .col-md-4 { margin-bottom: 20px; }
+            .fasilitas-sekolah .col-md-4 { margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#beranda"><i class="fas fa-school"></i> SMP N 1 SMT</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#beranda">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#profil">Profil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ppdb">PPDB</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#galeri">Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#berita">Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="beranda">
+        <img src="LOGO SEKOLAH.jpg" alt="Logo SMP N 1 Sumber Marga Telang">
+        <h1>SMP Negeri 1 Sumber Marga Telang</h1>
+        <p>Sekolah Negeri Unggul & Berprestasi</p>
+    </header>
+
+    <div class="container" id="profil">
+        <h2 class="text-center mb-4"><i class="fas fa-school"></i> Profil SMP N 1 SMT</h2>
+        <p class="lead text-center">SMP Negeri 1 Sumber Marga Telang merupakan sekolah menengah pertama negeri yang berkomitmen menciptakan lingkungan belajar yang aman, nyaman, serta mendukung prestasi akademik dan non-akademik.</p>
+
+        <!-- Visi & Misi -->
+        <div class="visi-misi">
+            <h3><i class="fas fa-eye"></i> Visi & Misi</h3>
+            <div class="visi">
+                <h4>Visi:</h4>
+                <p>"Menjadi sekolah unggul dalam pembentukan karakter dan prestasi akademik siswa yang berdaya saing global."</p>
+            </div>
+            <div class="misi">
+                <h4>Misi:</h4>
+                <ul>
+                    <li>Menyelenggarakan proses pembelajaran yang efektif dan inovatif untuk meningkatkan kompetensi siswa.</li>
+                    <li>Mengembangkan potensi siswa dalam bidang akademik, olahraga, seni, dan keterampilan hidup.</li>
+                    <li>Menciptakan lingkungan sekolah yang aman, nyaman, dan mendukung perkembangan karakter siswa.</li>
+                    <li>Meningkatkan kualitas tenaga pendidik dan kependidikan melalui pelatihan berkala.</li>
+                    <li>Menjalin kerjasama dengan masyarakat dan stakeholder untuk mendukung pendidikan berkualitas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Data Sekolah -->
+        <div class="data-sekolah">
+            <h3><i class="fas fa-chart-bar"></i> Data Sekolah</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <i class="fas fa-award"></i>
+                    <h5>Akreditasi</h5>
+                    <p>B</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-id-card"></i>
+                    <h5>NPSN</h5>
+                    <p>10645991</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-users"></i>
+                    <h5>Kualifikasi Guru</h5>
+                    <p>S1</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 offset-md-4">
+                    <i class="fas fa-user-graduate"></i>
+                    <h5>Jenjang Pendidikan</h5>
+                    <p>SMP</p>
+                </div>
+            </div>
+        </div>
+
+                <!-- Fasilitas Sekolah -->
+        <div class="fasilitas-sekolah">
+            <h3><i class="fas fa-building"></i> Fasilitas Sekolah</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <i class="fas fa-book"></i>
+                    <h5>Perpustakaan</h5>
+                    <p>Koleksi buku lengkap untuk mendukung pembelajaran dan literasi siswa.</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-flask"></i>
+                    <h5>Laboratorium IPA</h5>
+                    <p>Fasilitas praktikum sains untuk eksperimen dan pengembangan keterampilan ilmiah.</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-futbol"></i>
+                    <h5>Lapangan Olahraga</h5>
+                    <p>Area luas untuk kegiatan olahraga dan pembentukan fisik siswa.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 offset-md-2">
+                    <i class="fas fa-mosque"></i>
+                    <h5>Mushola</h5>
+                    <p>Tempat ibadah yang nyaman untuk siswa muslim.</p>
+                </div>
+                <div class="col-md-4">
+                    <i class="fas fa-medkit"></i>
+                    <h5>Ruang UKS</h5>
+                    <p>Fasilitas kesehatan sekolah untuk penanganan kesehatan siswa.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="mt-5" id="galeri"><i class="fas fa-images"></i> Galeri Kegiatan Sekolah</h3>
+        <div class="slider">
+            <div class="slide active">
+                <img src="smp 7.jpeg" alt="smp 7">
+            </div>
+            <div class="slide">
+                <img src="smp foto 2.jpeg" alt="smp foto 2">
+            </div>
+            <div class="slide">
+                <img src="smp foto 3.jpeg" alt="smp foto 3">
+            </div>
+            <div class="slide">
+                <img src="smp foto 4.jpeg" alt="smp foto 4">
+            </div>
+            <div class="slide">
+                <img src="smp foto 5.jpeg" alt="smp foto 5">
+            </div>
+            <div class="slide">
+                <img src="smp foto 6.jpeg" alt="smp foto 6">
+            </div>
+            <div class="slide">
+                <img src="smp 8.jpeg" alt="smp 8">
+            </div>
+            <div class="slide">
+                <img src="smp 9.jpeg" alt="smp 9">
+            </div>
+            <div class="slide">
+                <img src="smp 10.jpeg" alt="smp 10">
+            </div>
+            <div class="slide">
+                <img src="smp 11.jpeg" alt="smp 11">
+            </div>
+            <div class="slide">
+                <img src="smp 12.jpeg" alt="smp 12">
+            </div>
+            <div class="slide">
+                <img src="smp 13.jpeg" alt="smp 13">
+            </div>
+            <div class="slider-controls">
+                <button id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                <button id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <p class="text-center font-weight-bold mt-4"><i class="fas fa-star"></i> Mewujudkan peserta didik yang cerdas, berkarakter, dan berprestasi.</p>
+
+        <div class="text-center mt-4">
+            <button class="btn-custom" id="toggleBtn">Tampilkan Informasi Tambahan</button>
+        </div>
+
+        <div id="infoTambahan">
+            <h3><i class="fas fa-info-circle"></i> Fakta Menarik tentang SMP N 1 Sumber Marga Telang</h3>
+            <ul>
+                <li>SMP N 1 SMT dikenal sebagai salah satu sekolah favorit di Kecamatan Sumber Marga Telang</li>
+                <li>Siswa aktif mengikuti lomba akademik, olahraga, dan seni di tingkat kecamatan hingga kabupaten</li>
+                <li>Tenaga pendidik berpengalaman dan berkomitmen mendampingi siswa dalam belajar.</li>
+                <li>Membekali siswa dengan pengetahuan, keterampilan, dan karakter untuk melanjutkan pendidikan ke jenjang berikutnya</li>
+            </ul>
+        </div>
+
+        <!-- Berita-pengumuman -->
+        <div class="berita-pengumuman" id="berita">
+            <h3><i class="fas fa-newspaper"></i> Berita / Pengumuman</h3>
+            <div class="pengumuman-item">
+                <h4><i class="fas fa-calendar-alt"></i> Pengumuman Kegiatan MPLS Tahun Ajaran 2025/2026</h4>
+                <p><strong>Tanggal:</strong> 15 Juli 2025</p>
+                <p><strong>Tujuan:</strong> Membantu siswa baru beradaptasi dengan lingkungan sekolah dan membangun solidaritas antar siswa.</p>
+                <p><strong>Persyaratan:</strong> Semua siswa baru wajib mengikuti kegiatan ini. Bawa perlengkapan pribadi seperti tas, botol minum, perlengkapan lainnya.</p>
+                <p><strong>Lokasi:</strong> Lapangan sekolah SMP N 1 SMT.</p>
+                <p><strong>Kontak:</strong> Untuk informasi lebih lanjut, hubungi panitia MPLS .</p>
+            </div>
+            <div class="pengumuman-item">
+                <h4><i class="fas fa-trophy"></i> Siswa SMP N 1 SMT Raih Juara Lomba Tingkat Kecamatan</h4>
+                <p><strong>Prestasi:</strong> Siswa/siswi kami berhasil meraih juara 1 dan 2 dalam lomba olahraga antar sekolah tingkat kecamatan </p>
+                <p><strong>Selamat:</strong> Kami bangga dengan pencapaian ini dan berharap dapat terus menginspirasi siswa lainnya!</p>
+                <p><strong>Foto:</strong> Akan segera diunggah di media sosial sekolah.</p>
+            </div>
+            <div class="pengumuman-item">
+                <h4><i class="fas fa-users"></i> Class Meeting Setelah Ujian Semester</h4>
+                <p><strong>Tanggal:</strong> 8 Desember 2025</p>
+                <p><strong>Tujuan:</strong> Evaluasi hasil ujian semester dan perencanaan kegiatan akhir tahun.</p>
+                <p><strong>Peserta:</strong> Semua siswa dan guru SMP N 1 SMT.</p>
+                <p><strong>Lokasi:</strong> Aula sekolah.</p>
+                <p><strong>Waktu:</strong> Pukul 08.00 - 12.00 WIB.</p>
+                <p><strong>Catatan:</strong> Hadir tepat waktu dan bawa buku catatan untuk diskusi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="map container">
+        <h3 class="text-center"><i class="fas fa-map-marker-alt"></i> Lokasi Sekolah</h3>
+        <iframe src="https://www.google.com/maps?q=SMP%201%20Sumber%20Marga%20Telang&output=embed"></iframe>
+    </div>
+
+    <div class="kontak container" id="kontak">
+        <h3 class="text-center"><i class="fas fa-envelope"></i> Kontak Kami</h3>
+        <p class="text-center">Untuk informasi lebih lanjut, hubungi kami melalui:</p>
+        <ul class="list-unstyled text-center">
+            <li><i class="fas fa-phone"></i> Telepon: belum tersedia</li>
+            <li><i class="fas fa-envelope"></i> Email: smpn1sumbermargatelang@yahoo.com</li>
+            <li><i class="fas fa-map-marker-alt"></i> Alamat: Jl KI Hajar Dewantara,Kec.Sumber Marga Telang,Kab.Banyuasin.</li>
+        </ul>
+    </div>
+
+    <!-- Footer modern -->
+    <footer>
+        <p>&copy; 2025 SMP Negeri 1 Sumber Marga Telang. All rights reserved.</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript untuk slider dan toggle -->
+    <script>
+        // Slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+        // Auto slide every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Toggle informasi tambahan
+        document.getElementById('toggleBtn').addEventListener('click', function() {
+            const info = document.getElementById('infoTambahan');
+            if (info.style.display === 'none' || info.style.display === '') {
+                info.style.display = 'block';
+                this.textContent = 'Sembunyikan Informasi Tambahan';
+            } else {
+                info.style.display = 'none';
+                this.textContent = 'Tampilkan Informasi Tambahan';
+            }
+        });
+    </script>
+</body>
+</html>
+  
